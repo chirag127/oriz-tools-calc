@@ -1,0 +1,21 @@
+---
+import CalcLayout from '../../../layouts/CalcLayout.astro';
+import { BASE, TOOLS, toolHref } from '../../../lib/tools';
+---
+
+<CalcLayout title="Free Online Calculators: percentage, age, BMI, scientific" description="Free calculators that run in your browser: percentage, age, date difference, BMI, scientific, CGPA and fuel cost." breadcrumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Calculators', href: BASE }]}>
+  <div class="space-y-2">
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Free online calculators</h1>
+    <p class="text-lg text-muted-foreground">Everyday calculators that run in your browser. No upload, no signup.</p>
+  </div>
+  <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+    {TOOLS.map((t) => (
+      <li><a href={toolHref(t.id)} class="flex h-full flex-col gap-1 rounded-lg border p-4 transition-colors hover:bg-muted"><span class="font-semibold">{t.name}</span><span class="text-sm text-muted-foreground">{t.tagline}</span></a></li>
+    ))}
+  </ul>
+  <section class="mt-10 rounded-lg border p-4">
+    <h2 class="text-xl font-semibold">Finance calculators</h2>
+    <p class="mt-1 text-sm text-muted-foreground">EMI, SIP, tax, GST and XIRR live in Money.</p>
+    <a href="/money/" class="mt-3 inline-block font-medium underline">Open finance calculators</a>
+  </section>
+</CalcLayout>

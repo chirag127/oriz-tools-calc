@@ -1,0 +1,33 @@
+---
+import ToolPage from '@chirag127/oriz-shell/ToolPage.astro';
+import { BASE, byId, MONEY_LINKS, relatedLinks, toolHref, type ToolId } from '../lib/tools';
+import CalcLayout from './CalcLayout.astro';
+
+interface Props { id: ToolId }
+const tool = byId(Astro.props.id);
+if (!tool) throw new Error(`Unknown calc tool: ${Astro.props.id}`);
+const related = [...relatedLinks(tool), ...(tool.id === 'percentage' || tool.id === 'fuel-cost' ? MONEY_LINKS : [])];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: tool.name,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Web',
+    url: new URL(toolHref(tool.id), 'https://oriz.in').href,
+    description: tool.description,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
+const breadcrumbs = [
+  { label: 'Tools', href: '/tools/' },
+  { label: 'Calculators', href: BASE },
+  { label: tool.name, href: toolHref(tool.id) },
+];
+---
+
+<CalcLayout title={tool.title} description={tool.description} breadcrumbs={breadcrumbs} jsonLd={jsonLd}>
+  <ToolPage name={tool.name} tagline={tool.tagline} steps={tool.steps} faqs={tool.faqs} related={related} privacyNote="Your numbers stay on your device. Nothing is uploaded.">
+    <slot />
+  </ToolPage>
+</CalcLayout>

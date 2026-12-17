@@ -1,4 +1,4 @@
-export type ToolId = 'percentage' | 'age' | 'date-difference' | 'bmi' | 'scientific' | 'cgpa' | 'fuel-cost'
+export type ToolId = 'percentage' | 'age' | 'date-difference' | 'bmi' | 'scientific' | 'cgpa' | 'fuel-cost' | 'livestock-vaccination' | 'feed-calculator' | 'dairy-profit'
 
 export interface Link {
   name: string
@@ -152,6 +152,63 @@ export const TOOLS: CalcTool[] = [
       { question: 'How accurate is the estimate?', answer: 'It depends on your mileage figure. Traffic, load and speed change real mileage.' },
     ],
     related: ['percentage', 'date-difference', 'scientific', 'bmi'],
+  },
+  {
+    id: 'livestock-vaccination',
+    name: 'Livestock Vaccination Calendar',
+    title: 'Livestock Vaccination Calendar: cattle, goat and poultry schedule',
+    tagline: 'Turn a birth or hatch date into a dated vaccination calendar for cattle, goats and poultry.',
+    description: 'Free livestock vaccination calendar for cattle, goat, layer and broiler. Dates come from ICAR-IVRI and state schedules, with sources. Not veterinary advice.',
+    steps: [
+      { title: 'Pick the animal', text: 'Choose cattle, goat, poultry layer or poultry broiler.' },
+      { title: 'Enter the date', text: 'Type the date of birth or hatch date.' },
+      { title: 'Read the calendar', text: 'See each dose, booster and repeat date, with its source and status.' },
+    ],
+    faqs: [
+      { question: 'Where do the ages come from?', answer: 'From ICAR-IVRI, the Meghalaya animal husbandry department and DAHD. Each row links to its source.' },
+      { question: 'Why does a row say not found?', answer: 'No official age was read in the sources used. The tool shows no number instead of guessing.' },
+      { question: 'Is this veterinary advice?', answer: 'No. Schedules differ by vaccine, state and local disease risk. Ask your local veterinarian before you vaccinate.' },
+      { question: 'Is my data uploaded?', answer: 'No. Dates stay in your browser.' },
+    ],
+    related: ['feed-calculator', 'dairy-profit', 'date-difference', 'age'],
+  },
+  {
+    id: 'feed-calculator',
+    name: 'Livestock Feed Calculator',
+    title: 'Livestock Feed Calculator: daily ration for dairy cow and buffalo',
+    tagline: 'Estimate daily concentrate, green and dry fodder and feed cost from NDDB guidelines.',
+    description: 'Free feed calculator for dairy cows and buffaloes using NDDB guidelines. Daily concentrate, fodder, dry matter intake and cost. Not veterinary advice.',
+    steps: [
+      { title: 'Pick the animal', text: 'Choose cow or buffalo. Goat and poultry have no official figure in the sources used.' },
+      { title: 'Enter weight and milk', text: 'Type body weight in kg and milk per day in litres.' },
+      { title: 'Add prices if you like', text: 'Type feed prices per kg to see the daily cost.' },
+    ],
+    faqs: [
+      { question: 'Which figures are used?', answer: 'NDDB: 400 g concentrate per litre for cows, 500 g for buffaloes, 15 to 20 kg green and 6 kg dry fodder, and 1.5 to 2.5 kg maintenance concentrate.' },
+      { question: 'Why are there no goat or poultry numbers?', answer: 'No official daily figure was found in the sources used, so the tool shows none.' },
+      { question: 'Is this a full ration?', answer: 'No. NDDB advises balancing the ration for each animal. Ask a nutritionist or veterinarian.' },
+      { question: 'Is this veterinary advice?', answer: 'No. It is general information from public sources.' },
+    ],
+    related: ['dairy-profit', 'livestock-vaccination', 'percentage', 'fuel-cost'],
+  },
+  {
+    id: 'dairy-profit',
+    name: 'Dairy Profit Calculator',
+    title: 'Dairy Profit Calculator: milk income, feed cost and margin',
+    tagline: 'Work out yearly profit, margin and break-even milk price for a small dairy.',
+    description: 'Free dairy profit calculator. Enter animals, milk yield, price and costs to see profit, margin and break-even milk price. Runs in your browser.',
+    steps: [
+      { title: 'Enter herd and milk', text: 'Type the number of milking animals, litres per day, milking days and milk price.' },
+      { title: 'Enter costs', text: 'Type feed, other daily cost and yearly cost per animal.' },
+      { title: 'Read the profit', text: 'See yearly and monthly profit, margin and the break-even price per litre.' },
+    ],
+    faqs: [
+      { question: 'What is the break-even price?', answer: 'Total yearly cost divided by litres sold. A milk price below it loses money.' },
+      { question: 'Are the default numbers real?', answer: 'No. They are only examples. Use your own numbers.' },
+      { question: 'Does it count dry animals and calves?', answer: 'Not directly. Add their feed to the other cost, or lower the milking days.' },
+      { question: 'Is my data uploaded?', answer: 'No. Everything stays in your browser.' },
+    ],
+    related: ['feed-calculator', 'livestock-vaccination', 'percentage', 'fuel-cost'],
   },
 ]
 

@@ -1,9 +1,7 @@
 ---
 import '../styles/global.css';
-import Base from '@chirag127/oriz-shell/BaseLayout.astro';
-import Footer from '@chirag127/oriz-shell/Footer.astro';
-import Header from '@chirag127/oriz-shell/Header.astro';
-import { BASE, TOOLS, toolHref } from '../lib/tools';
+import PageFrame from '@chirag127/oriz-shell/PageFrame.astro';
+import { BASE, TOOL_GROUPS, toolHref } from '../lib/tools';
 
 interface Props {
   title: string;
@@ -12,30 +10,27 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
 }
 const { title, description, breadcrumbs = [], jsonLd = [] } = Astro.props;
-const nav = [
-  { label: 'Tools', href: '/tools/' },
-  { label: 'Calculators', href: BASE },
+const name = 'Oriz Calculators';
+const groups = TOOL_GROUPS.map((g) => ({ label: g.label, items: g.tools.map((t) => ({ label: t.name, href: toolHref(t.id) })) }));
+const [everyday, livestock] = groups;
+const more = [
   { label: 'Finance calculators', href: '/money/' },
+  { label: 'All tools', href: '/tools/' },
 ];
-const tools = TOOLS.map((t) => ({ label: t.name, href: toolHref(t.id) }));
-const current = Astro.url.pathname;
+const header = { name, homeHref: BASE, section: 'Calculators', nav: [{ label: 'Calculators', href: BASE }], tools: more };
+const sidebar = { label: 'Calculators', groups };
+const footer = {
+  name,
+  blurb: 'Free calculators that run in your browser. Nothing is uploaded.',
+  sectionTitle: 'Everyday',
+  links: everyday?.items ?? [],
+  toolsTitle: 'Livestock',
+  tools: livestock?.items ?? [],
+  more,
+  credit: '100% client-side.',
+};
 ---
 
-<Base title={title} description={description} siteName="ORIZ Calculators" siteUrl="https://oriz.in" breadcrumbs={breadcrumbs} jsonLd={jsonLd}>
-  <Header slot="header" name="ORIZ Calculators" homeHref={BASE} section="Calculators" nav={nav} tools={tools} />
-  <div class="flex w-full flex-col px-4 py-6 sm:px-6 lg:flex-row lg:gap-8">
-    <aside aria-label="Calculator navigation" class="mb-6 lg:mb-0 lg:w-64 lg:shrink-0 lg:self-start lg:rounded-xl lg:border lg:bg-card lg:p-4">
-      <nav aria-label="Calculators">
-        <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">Calculators</p>
-        <ul class="grid gap-1">
-          {tools.map((t) => (
-            <li><a href={t.href} aria-current={current === t.href ? 'page' : undefined} class:list={['block rounded-md px-2 py-1.5 text-sm hover:bg-muted', current === t.href && 'bg-muted font-medium']}>{t.label}</a></li>
-          ))}
-          <li><a href="/money/" class="block rounded-md px-2 py-1.5 text-sm hover:bg-muted">Finance calculators</a></li>
-        </ul>
-      </nav>
-    </aside>
-    <article class="min-w-0 flex-1"><slot /></article>
-  </div>
-  <Footer slot="footer" name="ORIZ Calculators" blurb="Free calculators that run in your browser. Nothing is uploaded." sectionTitle="Calculators" links={nav} toolsTitle="Calculators" tools={tools} more={[]} credit="100% client-side." />
-</Base>
+<PageFrame title={title} description={description} siteName={name} siteUrl="https://oriz.in" breadcrumbs={breadcrumbs} jsonLd={jsonLd} header={header} sidebar={sidebar} footer={footer}>
+  <slot />
+</PageFrame>

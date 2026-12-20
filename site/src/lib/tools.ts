@@ -1,10 +1,5 @@
 export type ToolId = 'percentage' | 'age' | 'date-difference' | 'bmi' | 'scientific' | 'cgpa' | 'fuel-cost' | 'livestock-vaccination' | 'feed-calculator' | 'dairy-profit'
 
-export interface Link {
-  name: string
-  tagline: string
-  href: string
-}
 export interface CalcTool {
   id: ToolId
   name: string
@@ -212,13 +207,11 @@ export const TOOLS: CalcTool[] = [
   },
 ]
 
-export const byId = (id: string): CalcTool | undefined => TOOLS.find((t) => t.id === id)
-export const relatedLinks = (tool: CalcTool): Link[] =>
-  tool.related.flatMap((id) => {
-    const t = byId(id)
-    return t ? [{ name: t.name, tagline: t.tagline, href: toolHref(t.id) }] : []
-  })
-
-export const MONEY_LINKS: Link[] = [
-  { name: 'Finance calculators', tagline: 'EMI, SIP, tax, GST and XIRR live in Money.', href: '/money/' },
+/** Sidebar and home page groups. Livestock tools sit in their own group. */
+export const LIVESTOCK_IDS: readonly ToolId[] = ['livestock-vaccination', 'feed-calculator', 'dairy-profit']
+export const TOOL_GROUPS: { label: string; title: string; tools: CalcTool[] }[] = [
+  { label: 'Everyday', title: 'Everyday calculators', tools: TOOLS.filter((t) => !LIVESTOCK_IDS.includes(t.id)) },
+  { label: 'Livestock', title: 'Livestock calculators', tools: TOOLS.filter((t) => LIVESTOCK_IDS.includes(t.id)) },
 ]
+
+export const byId = (id: string): CalcTool | undefined => TOOLS.find((t) => t.id === id)

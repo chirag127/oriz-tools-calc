@@ -8,7 +8,8 @@ Finance calculators (EMI, SIP, tax, GST, XIRR) live at `/money/`; the calc pages
 
 ## Layout
 
-- `site/` Astro (static) with React islands, Tailwind v4 and the `oriz-kit` shell (`ToolPage`).
+- `site/` Astro (static) with React islands, Tailwind v4 and the `oriz-kit` shell (`PageFrame`, `ToolPage`, `CardGrid`).
+  The sidebar has two groups: Everyday and Livestock (`TOOL_GROUPS` in `site/src/lib/tools.ts`).
 - `subs/` reserved for child repos.
 
 ## Commands

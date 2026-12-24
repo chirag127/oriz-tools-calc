@@ -33,11 +33,11 @@ describe.each(['', 'bmi', 'livestock-vaccination'])('kit shell on /tools/calc/%s
     expect(html).not.toContain('lg:rounded-xl lg:border lg:bg-card')
   })
 
-  it('uses the kit footer with AGPL-3.0-or-later and the Cookies link', () => {
-    expect(html).toContain('AGPL-3.0-or-later')
+  it('uses the kit footer with MIT and the Cookies link', () => {
+    expect(html).toContain('MIT')
     expect(html).toContain('href="/legal/cookies/"')
     expect(html).not.toContain('Cookie policy')
-    expect(html).not.toMatch(/\bMIT\b/)
+    expect(html).not.toMatch(/\bAGPL\b/)
   })
 
   it('links use the kit LinkCard', () => {

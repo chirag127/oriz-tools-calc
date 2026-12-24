@@ -30,20 +30,18 @@ export function totalDaysBetween(a: Date, b: Date): number {
   return Math.round((b.getTime() - a.getTime()) / 86_400_000)
 }
 
-/** Years, months and days from `from` to `to`. `from` must not be after `to`. */
+/** Whole calendar months, clamped to month end, then remaining days. `from` must not be after `to`. */
 export function ymdBetween(from: Date, to: Date): Ymd {
-  let years = to.getUTCFullYear() - from.getUTCFullYear()
-  let months = to.getUTCMonth() - from.getUTCMonth()
-  let days = to.getUTCDate() - from.getUTCDate()
-  if (days < 0) {
+  let months = (to.getUTCFullYear() - from.getUTCFullYear()) * 12 + to.getUTCMonth() - from.getUTCMonth()
+  const anchor = new Date(from)
+  anchor.setUTCDate(1)
+  anchor.setUTCMonth(from.getUTCMonth() + months)
+  anchor.setUTCDate(Math.min(from.getUTCDate(), daysInMonth(anchor.getUTCFullYear(), anchor.getUTCMonth())))
+  if (anchor > to) {
     months -= 1
-    const prevMonth = to.getUTCMonth() === 0 ? 11 : to.getUTCMonth() - 1
-    const prevYear = to.getUTCMonth() === 0 ? to.getUTCFullYear() - 1 : to.getUTCFullYear()
-    days += daysInMonth(prevYear, prevMonth)
+    anchor.setUTCDate(1)
+    anchor.setUTCMonth(anchor.getUTCMonth() - 1)
+    anchor.setUTCDate(Math.min(from.getUTCDate(), daysInMonth(anchor.getUTCFullYear(), anchor.getUTCMonth())))
   }
-  if (months < 0) {
-    years -= 1
-    months += 12
-  }
-  return { years, months, days }
+  return { years: Math.floor(months / 12), months: months % 12, days: totalDaysBetween(anchor, to) }
 }

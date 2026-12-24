@@ -20,4 +20,4 @@ Run inside `site/`:
 - `pnpm test` (Vitest, one suite per tool function)
 - `pnpm build` (output in `site/out/`)
 
-Licence: AGPL-3.0-or-later.
+Licence: MIT.

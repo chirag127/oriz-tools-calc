@@ -5,7 +5,7 @@ export { Alert, Input, Label, NativeSelect, NativeSelectOption }
 
 export function Field({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   return (
-    <div className="grid gap-1.5">
+    <div className="grid min-w-0 gap-1.5">
       <Label htmlFor={id}>{label}</Label>
       {children}
     </div>
@@ -22,7 +22,7 @@ export function NumField({ id, label, value, onChange, step = 'any' }: { id: str
 
 export function Result({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border bg-muted/40 p-3">
+    <div className="min-w-0 rounded-lg border bg-muted/40 p-3">
       <p className="text-sm text-muted-foreground">{label}</p>
       <p className="text-2xl font-semibold break-words" data-result>{value}</p>
     </div>

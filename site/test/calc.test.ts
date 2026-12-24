@@ -44,6 +44,9 @@ describe('age', () => {
     expect(calcAge(d('2000-01-01'), d('2020-01-01'))).toMatchObject({ years: 20, months: 0, days: 0, totalDays: 7305 })
   })
   it('future birth is null', () => expect(calcAge(d('2030-01-01'), d('2024-01-01'))).toBeNull())
+  it('counts a leap-day birthday on 28 February in a non-leap year', () => {
+    expect(calcAge(d('2020-02-29'), d('2021-02-28'))).toMatchObject({ years: 1, months: 0, days: 0, daysToNextBirthday: 0 })
+  })
   it('days to next birthday', () => {
     expect(daysToNextBirthday(d('1990-03-20'), d('2024-03-10'))).toBe(10)
     expect(daysToNextBirthday(d('1990-03-10'), d('2024-03-10'))).toBe(0)
@@ -60,6 +63,11 @@ describe('date difference', () => {
     expect(dateDiff(d('2024-03-15'), d('2024-01-01'))).toMatchObject({ totalDays: 74, reversed: true })
   })
   it('leap year', () => expect(dateDiff(d('2024-02-28'), d('2024-03-01')).totalDays).toBe(2))
+  it('uses the last day of a shorter month without negative remainder days', () => {
+    expect(dateDiff(d('2023-01-31'), d('2023-03-01'))).toMatchObject({ years: 0, months: 1, days: 1, totalDays: 29 })
+    expect(dateDiff(d('2024-01-31'), d('2024-03-01'))).toMatchObject({ years: 0, months: 1, days: 1, totalDays: 30 })
+    expect(dateDiff(d('2023-03-01'), d('2023-01-31'))).toMatchObject({ years: 0, months: 1, days: 1, reversed: true })
+  })
 })
 
 describe('bmi', () => {

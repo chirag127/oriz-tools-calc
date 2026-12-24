@@ -1,6 +1,12 @@
 @import '@chirag127/oriz-design/globals.css';
 @import '@chirag127/oriz-shell/shell.css';
 
-html { font-size: 18px; }
-body { font-family: var(--font-sans); line-height: 1.6; }
-code, kbd, samp, pre { font-family: var(--font-mono); }
+[data-oriz-tool] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-oriz-tool] [data-result] {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}

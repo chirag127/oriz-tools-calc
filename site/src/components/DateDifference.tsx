@@ -11,7 +11,8 @@ export default function DateDifference() {
   const b = parseDate(to)
   const d = a && b ? dateDiff(a, b) : null
   const n = num(days)
-  const added = a && Number.isInteger(n) ? toIso(addDays(a, n)) : null
+  const addedDate = a && Number.isInteger(n) ? addDays(a, n) : null
+  const added = addedDate && Number.isFinite(addedDate.getTime()) && addedDate.getUTCFullYear() >= 1 && addedDate.getUTCFullYear() <= 9999 ? toIso(addedDate) : null
   return (
     <div className="grid gap-6">
       <div className="grid gap-4">
@@ -31,7 +32,7 @@ export default function DateDifference() {
       <div className="grid gap-4 border-t pt-4">
         <h3 className="font-semibold">Add or subtract days from the start date</h3>
         <NumField id="dd-days" label="Days (negative to subtract)" value={days} onChange={setDays} step="1" />
-        {added ? <Result label="Resulting date" value={added} /> : <Alert variant="destructive">Enter a start date and a whole number of days.</Alert>}
+        {added ? <Result label="Resulting date" value={added} /> : <Alert variant="destructive">Enter a start date and a whole number of days that keeps the result between years 0001 and 9999.</Alert>}
       </div>
     </div>
   )
